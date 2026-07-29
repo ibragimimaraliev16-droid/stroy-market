@@ -1,0 +1,376 @@
+
+
+Village english plan · HTML
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Күнүмдүк англис тил планы — Ар кандай темалар</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+ 
+:root{
+  --bg:#E8E7D6;
+  --card:#FBF9EF;
+  --ink:#2B2A1F;
+  --ink-soft:#5A5947;
+  --line:#D4D2BC;
+ 
+  --grammar:#6B7F5E;
+  --grammar-soft:#DEE6D6;
+  --vocab:#C98A3B;
+  --vocab-soft:#F2E1C4;
+  --listening:#4B7A94;
+  --listening-soft:#D9E5EA;
+  --speaking:#A64B3A;
+  --speaking-soft:#F0DAD2;
+  --writing:#7C5D93;
+  --writing-soft:#E5DBEC;
+}
+ 
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Source Sans 3',sans-serif;
+  min-height:100vh;
+  padding:32px 16px 80px;
+}
+ 
+.wrap{max-width:880px;margin:0 auto;}
+ 
+/* HEADER */
+header{margin-bottom:36px;}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-bottom:8px;
+}
+h1{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:clamp(28px,5vw,42px);
+  margin:0 0 6px;
+  line-height:1.1;
+}
+.sub{color:var(--ink-soft);font-size:15px;max-width:520px;line-height:1.5;}
+ 
+/* FIELD ROW - signature element: a day divided into plots */
+.dayfield{
+  margin:28px 0 8px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px 22px;
+}
+.dayfield-top{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin-bottom:12px;flex-wrap:wrap;gap:6px;
+}
+.dayfield-top .label{
+  font-family:'Fraunces',serif;font-weight:600;font-size:18px;
+}
+.dayfield-top .time{
+  font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-soft);
+}
+.strip{
+  position:relative;
+  display:flex;
+  height:14px;
+  border-radius:8px;
+  overflow:hidden;
+  background:var(--line);
+}
+.strip .seg{height:100%;transition:filter .3s;}
+.sun{
+  position:absolute;top:-9px;
+  width:32px;height:32px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #FFE9A8, #E8B84B 70%);
+  box-shadow:0 0 0 4px var(--bg), 0 2px 6px rgba(0,0,0,.15);
+  transition:left .5s ease;
+  left:0%;
+}
+.dayfield-foot{
+  display:flex;justify-content:space-between;margin-top:10px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+ 
+/* SECTIONS */
+.field-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  margin-top:20px;
+  overflow:hidden;
+}
+.field-head{
+  display:flex;align-items:center;gap:14px;
+  padding:18px 22px;
+  cursor:pointer;
+  user-select:none;
+}
+.field-icon{
+  width:38px;height:38px;flex:none;
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+}
+.field-icon svg{width:20px;height:20px;}
+.field-titles{flex:1;min-width:0;}
+.field-titles .en{
+  font-family:'Fraunces',serif;font-weight:600;font-size:20px;
+}
+.field-titles .ky{font-size:13px;color:var(--ink-soft);}
+.field-meta{
+  text-align:right;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);
+  flex:none;
+}
+.field-meta .pct{font-weight:600;}
+.chev{
+  flex:none;width:16px;height:16px;
+  transition:transform .25s;
+  color:var(--ink-soft);
+}
+.field-card.open .chev{transform:rotate(180deg);}
+ 
+.field-progress{height:4px;background:var(--line);}
+.field-progress span{display:block;height:100%;width:0%;transition:width .3s;}
+ 
+.field-body{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .35s ease;
+}
+.field-card.open .field-body{max-height:900px;}
+.tasks{padding:6px 22px 20px 74px;display:flex;flex-direction:column;gap:12px;}
+.task{
+  display:flex;gap:10px;align-items:flex-start;
+  font-size:14.5px;line-height:1.5;
+}
+.task input{
+  margin-top:3px;flex:none;width:17px;height:17px;accent-color:var(--ink);cursor:pointer;
+}
+.task label{cursor:pointer;}
+.task.done label{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--line);}
+.task .en-hint{
+  display:block;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-soft);margin-top:2px;
+}
+ 
+/* colors per section */
+.field-card[data-key="grammar"] .field-icon{background:var(--grammar-soft);color:var(--grammar);}
+.field-card[data-key="grammar"] .field-progress span,.field-card[data-key="grammar"] .strip-seg{background:var(--grammar);}
+.field-card[data-key="vocab"] .field-icon{background:var(--vocab-soft);color:var(--vocab);}
+.field-card[data-key="vocab"] .field-progress span{background:var(--vocab);}
+.field-card[data-key="listening"] .field-icon{background:var(--listening-soft);color:var(--listening);}
+.field-card[data-key="listening"] .field-progress span{background:var(--listening);}
+.field-card[data-key="speaking"] .field-icon{background:var(--speaking-soft);color:var(--speaking);}
+.field-card[data-key="speaking"] .field-progress span{background:var(--speaking);}
+.field-card[data-key="writing"] .field-icon{background:var(--writing-soft);color:var(--writing);}
+.field-card[data-key="writing"] .field-progress span{background:var(--writing);}
+ 
+footer{
+  margin-top:34px;text-align:center;color:var(--ink-soft);font-size:12.5px;
+  font-family:'JetBrains Mono',monospace;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ 
+  <header>
+    <div class="eyebrow">A2 · Күнүмдүк талаа планы</div>
+    <h1>My English Field</h1>
+    <p class="sub">Ар бир бөлүм — өз алдынча талаа. Тапшырманы бүтүрсөң, кутучаны белгиле — талаа өсөт, күн жылат.</p>
+  </header>
+ 
+  <div class="dayfield">
+    <div class="dayfield-top">
+      <span class="label">Бүгүнкү прогресс</span>
+      <span class="time" id="totalLabel">0 / 165 мүнөт · 0%</span>
+    </div>
+    <div class="strip" id="strip">
+      <div class="sun" id="sun"></div>
+    </div>
+    <div class="dayfield-foot">
+      <span>🌱 башталыш</span>
+      <span>🌾 күн бүтүмү</span>
+    </div>
+  </div>
+ 
+  <!-- GRAMMAR -->
+  <div class="field-card open" data-key="grammar">
+    <div class="field-head" onclick="toggle(this)">
+      <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 20V10l6-6 6 6v10M9 20v-6h6v6"/></svg></div>
+      <div class="field-titles">
+        <div class="en">Grammar</div>
+        <div class="ky">Грамматика — 30 мүнөт</div>
+      </div>
+      <div class="field-meta"><span class="pct" data-pct>0/4</span></div>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="field-progress"><span data-bar></span></div>
+    <div class="field-body">
+      <div class="tasks">
+        <div class="task"><input type="checkbox"><label>Бир жаңы эреже үйрөн: <b>Present Simple vs Present Continuous</b> (иш-аракет ар дайым болобу же азыр болуп жатабы).<span class="en-hint">I usually cook dinner. / I am cooking dinner right now.</span></label></div>
+        <div class="task"><input type="checkbox"><label>Ошол эрежеге негизделип, күнүмдүк жашооң жөнүндө 5 сүйлөм жаз («I usually…», «I am doing… now»).</label></div>
+        <div class="task"><input type="checkbox"><label>«was / were» менен өткөн чакта 5 сүйлөм түз — саякат же мурунку жумуш жөнүндө.<span class="en-hint">Last year I was in Bishkek. We were very busy.</span></label></div>
+        <div class="task"><input type="checkbox"><label>3 терс (negative) жана 3 суроолуу (question) сүйлөм жаз: «Do you…?», «Doesn't like…».</label></div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- VOCABULARY -->
+  <div class="field-card" data-key="vocab">
+    <div class="field-head" onclick="toggle(this)">
+      <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v9m0 0c-3 0-5 2-5 5m5-5c3 0 5 2 5 5"/></svg></div>
+      <div class="field-titles">
+        <div class="en">Vocabulary</div>
+        <div class="ky">Сөз байлыгы — 25 мүнөт</div>
+      </div>
+      <div class="field-meta"><span class="pct" data-pct>0/4</span></div>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="field-progress"><span data-bar></span></div>
+    <div class="field-body">
+      <div class="tasks">
+        <div class="task"><input type="checkbox"><label>Бүгүнкү теманы тандап ал (күн сайын башка тема): <b>food, travel, city, weather, hobbies, shopping, health</b> ичинен бирин тандап, 10 жаңы сөз жаз.</label></div>
+        <div class="task"><input type="checkbox"><label>Ар бир сөз менен өз алдынча 1 сүйлөм түз (карточка сыяктуу: сөз → сүйлөм → котормо).</label></div>
+        <div class="task"><input type="checkbox"><label>Мурунку жумада жаттаган сөздөрдү кайталап чык (5 мүнөт flashcard) — башка теманы аралаштырып.</label></div>
+        <div class="task"><input type="checkbox"><label>Жаңы 5 сөздүн айтылышын үн менен машыктыр (талма угуп, кайталап айт).</label></div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- LISTENING -->
+  <div class="field-card" data-key="listening">
+    <div class="field-head" onclick="toggle(this)">
+      <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a8 8 0 0116 0M4 14v4a2 2 0 002 2h1v-6H4zm16 0v4a2 2 0 01-2 2h-1v-6h3z"/></svg></div>
+      <div class="field-titles">
+        <div class="en">Listening</div>
+        <div class="ky">Угуу — 35 мүнөт</div>
+      </div>
+      <div class="field-meta"><span class="pct" data-pct>0/4</span></div>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="field-progress"><span data-bar></span></div>
+    <div class="field-body">
+      <div class="tasks">
+        <div class="task"><input type="checkbox"><label>A2 деңгээлдеги видео тап (кызыккан теманда: саякат, тамак, спорт, шаар — «English for beginners» деп издеп) жана 10 мүнөт ук.</label></div>
+        <div class="task"><input type="checkbox"><label>Уккандан кийин 5 сүйлөмдү угуп жаз (dictation) — токтотуп-токтотуп жаз.</label></div>
+        <div class="task"><input type="checkbox"><label>Түшүнбөгөн 3 сөздү белгиле, маанисин сөздүктөн тап.</label></div>
+        <div class="task"><input type="checkbox"><label>Видеонун мазмунун 2-3 сүйлөм менен өз сөзүң менен айтып бер (retell).</label></div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- SPEAKING (star) -->
+  <div class="field-card" data-key="speaking">
+    <div class="field-head" onclick="toggle(this)">
+      <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12a4 4 0 108 0 4 4 0 00-8 0zM3 21c1.5-3 4-4.5 9-4.5S19.5 18 21 21"/></svg></div>
+      <div class="field-titles">
+        <div class="en">Speaking ⭐</div>
+        <div class="ky">Сүйлөшүү — 50 мүнөт (негизги басым)</div>
+      </div>
+      <div class="field-meta"><span class="pct" data-pct>0/4</span></div>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="field-progress"><span data-bar></span></div>
+    <div class="field-body">
+      <div class="tasks">
+        <div class="task"><input type="checkbox"><label>Мени менен диалог өткөр: бүгүнкү темада (food, travel, city, hobbies, ж.б.) 10-15 мүнөт сүйлөш.</label></div>
+        <div class="task"><input type="checkbox"><label>Shadowing: угуу видеосунан 1 бөлүктү ук да, ошол замат үн кошуп кайталап айт (5 мүнөт).</label></div>
+        <div class="task"><input type="checkbox"><label>«My day» же «My favorite…» темасында 1 мүнөттук монолог сүйлө (жазбай, оозеки — телефонго үн жаз, кийин өзүң ук).</label></div>
+        <div class="task"><input type="checkbox"><label>Бүгүнкү жаңы 5 сөздү колдонуп, 5 суроого оозеки жооп бер.</label></div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- WRITING -->
+  <div class="field-card" data-key="writing">
+    <div class="field-head" onclick="toggle(this)">
+      <div class="field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg></div>
+      <div class="field-titles">
+        <div class="en">Writing</div>
+        <div class="ky">Жазуу — 25 мүнөт</div>
+      </div>
+      <div class="field-meta"><span class="pct" data-pct>0/4</span></div>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="field-progress"><span data-bar></span></div>
+    <div class="field-body">
+      <div class="tasks">
+        <div class="task"><input type="checkbox"><label>Күндөлүк жаз: бүгүнкү темада 7-10 сүйлөм («I like… There is… My favorite… is…»).</label></div>
+        <div class="task"><input type="checkbox"><label>Бүгүн үйрөнгөн грамматика эрежесин (Present/Past) колдонуп кичине абзац түз.</label></div>
+        <div class="task"><input type="checkbox"><label>Жаңы жаттаган 5 сөздү жазууңдун ичине кош.</label></div>
+        <div class="task"><input type="checkbox"><label>Катаны текшер: ар бир сүйлөмдө этиш («is/are/has/have») туурабы, тыныш белгилери коюлдубу.</label></div>
+      </div>
+    </div>
+  </div>
+ 
+  <footer>Days are not memorized — they are cultivated. 🌾</footer>
+</div>
+ 
+<script>
+const totalMinutes = {grammar:30, vocab:25, listening:35, speaking:50, writing:25};
+const grandTotal = Object.values(totalMinutes).reduce((a,b)=>a+b,0);
+const colors = {grammar:'#6B7F5E', vocab:'#C98A3B', listening:'#4B7A94', speaking:'#A64B3A', writing:'#7C5D93'};
+ 
+function buildStrip(){
+  const strip = document.getElementById('strip');
+  let x = 0;
+  Object.keys(totalMinutes).forEach(key=>{
+    const w = (totalMinutes[key]/grandTotal*100);
+    const seg = document.createElement('div');
+    seg.className='seg';
+    seg.style.width = w+'%';
+    seg.style.background = colors[key];
+    seg.style.opacity = '0.35';
+    seg.dataset.key = key;
+    strip.insertBefore(seg, document.getElementById('sun'));
+    x += w;
+  });
+}
+buildStrip();
+ 
+function toggle(head){
+  head.parentElement.classList.toggle('open');
+}
+ 
+function updateAll(){
+  let doneTotal = 0, tasksTotal = 0, minutesDone = 0;
+  document.querySelectorAll('.field-card').forEach(card=>{
+    const key = card.dataset.key;
+    const boxes = card.querySelectorAll('.task input');
+    const done = [...boxes].filter(b=>b.checked).length;
+    const total = boxes.length;
+    tasksTotal += total; doneTotal += done;
+    minutesDone += totalMinutes[key] * (done/total);
+ 
+    card.querySelector('[data-pct]').textContent = done+'/'+total;
+    card.querySelector('[data-bar]').style.width = (done/total*100)+'%';
+ 
+    // segment opacity reflects completion
+    const seg = document.querySelector('.seg[data-key="'+key+'"]');
+    if(seg) seg.style.opacity = 0.35 + 0.65*(done/total);
+ 
+    boxes.forEach(b=>{
+      b.parentElement.classList.toggle('done', b.checked);
+    });
+  });
+ 
+  const pct = Math.round(minutesDone/grandTotal*100);
+  document.getElementById('sun').style.left = 'calc(' + pct + '% - 16px)';
+  document.getElementById('totalLabel').textContent = Math.round(minutesDone)+' / '+grandTotal+' мүнөт · '+pct+'%';
+}
+ 
+document.querySelectorAll('.task input').forEach(b=>b.addEventListener('change', updateAll));
+updateAll();
+</script>
+</body>
+</html>
+ 
